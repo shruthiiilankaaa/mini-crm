@@ -1,8 +1,7 @@
-
 const mongoose = require('mongoose');
-
+const env = require('./env');
 const connectDB = async () => {
-  const uri = process.env.MONGO_URI || 'mongodb://localhost:27017/mini_crm';
+  const uri = env.MONGO_URI;
   try {
     await mongoose.connect(uri);
     console.log('MongoDB connected');

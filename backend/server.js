@@ -1,8 +1,6 @@
 const express = require('express');
 const cors = require('cors');
-const dotenv = require('dotenv');
-dotenv.config();
-
+const env = require('./src/config/env');
 const connectDB = require('./src/config/db');
 connectDB();
 
@@ -33,5 +31,5 @@ app.get('/', (req, res) => res.json({ ok: true, msg: 'Mini CRM API' }));
 
 startReminderCron();
 
-const PORT = process.env.PORT || 5000;
+const PORT = env.PORT
 app.listen(PORT, () => console.log('Server running on port', PORT));

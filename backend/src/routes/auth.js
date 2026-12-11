@@ -1,4 +1,4 @@
-
+const env = require('../config/env');
 const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
@@ -24,7 +24,7 @@ router.post('/register', async (req, res) => {
     user = new User({ name, email, passwordHash });
     await user.save();
     const payload = { id: user._id };
-    const token = jwt.sign(payload, process.env.JWT_SECRET || 'change_this', { expiresIn: '7d' });
+    const token = jwt.sign(payload, env.JWT_SECRET, { expiresIn: '7d' });
     res.json({ token, user: { id: user._id, name: user.name, email: user.email, role: user.role } });
   } catch (err) {
     console.error(err);
@@ -47,7 +47,7 @@ router.post('/login', async (req, res) => {
     const isMatch = await bcrypt.compare(password, user.passwordHash);
     if (!isMatch) return res.status(400).json({msg:'Invalid credentials'});
     const payload = { id: user._id };
-    const token = jwt.sign(payload, process.env.JWT_SECRET || 'change_this', { expiresIn: '7d' });
+    const token = jwt.sign(payload, env.JWT_SECRET, { expiresIn: '7d' });
     res.json({ token, user: { id: user._id, name: user.name, email: user.email, role: user.role } });
   } catch (err) {
     console.error(err);
