@@ -13,7 +13,7 @@ app.use(cors({
   origin: [
     'http://localhost:3000',
     'http://localhost:3001',
-    'https://mini-crm-phi-gray.vercel.app',
+    'https://mini-crm-coral-omega.vercel.app',
   ],
   credentials: true,
 }));
